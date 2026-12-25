@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Bridge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="navbar">
+    <h2>
+        Food Bridge
+    </h2>
+    <nav>
+    <a href="#home">
+        Home
+    </a>
+    <a href="#about">About Us</a>
+    <a href="#centers">Find Centers</a>
+    <a href="#contact" onclick="openContact(); return false;">Contact</a>
+    </nav>
+    </header>
+    <hr>
+    <section class="hero" id="home">
+    <h1>
+        End Hunger, One meal at a Time 
+    </h1>
+    <p>
+        Connect With NGOs and storage centers across India.
+         Donate surplus food safely with AI-powered quality checks.
+    </p>
+    <button class="primary-btn" onclick="openDonation()">
+        Start Donating
+    </button>
+    <button class="secondary-btn" onclick="openCenters()">
+        Find Centers
+    </button>
+    </section>
+    <hr>
+    <div class="badges">
+     <div class="badge">
+        🌿 5000+ Meals Donated
+     </div>
+     <div class="badge">
+        200+ Active Donors
+     </div>
+     <div class="badge">
+        10 Cities Covered
+     </div>
+    </div>
+    <hr>
+    <section class="work" id="about">
+    <h2>
+        How FoodBridge Works
+    </h2>
+    <div class="cards">
+     <div class="card">
+        <h3>Schedule Donation</h3>
+        <p>Choose the food and schedule a donation.</p>
+     </div>
+     <div class="card">
+        <h3>AI Quality Check</h3>
+        <p>Check food quality before collection.</p>
+
+        </div>
+     <div class="card">
+        <h3>Quick Pickup </h3>
+        <p>NGOs collect and distribute the food.</p>
+    </div>
+    </div>
+    </section>
+    <section class="food-section" id="centers">
+
+    <h2>Available Surplus Food</h2>
+
+    <p>Discover food available for donation near you.</p>
+
+    <div class="food-container">
+
+        <div class="food-card">
+            <h3>Fresh Vegetable Meals</h3>
+            <p>Quantity: 50 Meals</p>
+            <p>Location: Kolkata</p>
+            <p>Donor: ABC Restaurant</p>
+            <button class="primary-btn" onclick="requestFood('Fresh Vegetable Meals')">Request Food</button>
+        </div>
+
+        <div class="food-card">
+            <h3>Fresh Bread</h3>
+            <p>Quantity: 30 Packets</p>
+            <p>Location: Howrah</p>
+            <p>Donor: XYZ Bakery</p>
+            <button class="primary-btn" onclick="requestFood('Fresh Bread')">Request Food</button>
+        </div>
+
+        <div class="food-card">
+            <h3>Cooked Rice & Curry</h3>
+            <p>Quantity: 40 Meals</p>
+            <p>Location: Salt Lake</p>
+            <p>Donor: Food Corner</p>
+            <button class="primary-btn" onclick="requestFood('Cooked Rice & Curry')">Request Food</button>
+        </div>
+
+    </div>
+
+    </section>
+    <section class="donation-section" id="donate">
+
+    <h2>Support Our Mission</h2>
+
+    <p>
+        Your contribution can help us provide meals
+        to people in need.
+    </p>
+
+    <div class="donation-box" id="donationBox" hidden>
+
+    <h3>Make a Donation</h3>
+
+    <p>Every contribution makes a difference.</p>
+
+    <form id="donationForm">
+
+        <label>Your Name</label>
+        <input type="text" id="donorName"
+               placeholder="Enter your name" required>
+
+        <label>Donation Type</label>
+        <select id="donationType" required>
+            <option value="">Select donation type</option>
+            <option value="Food">Food Donation</option>
+            <option value="Money">Financial Support</option>
+        </select>
+
+        <label>Donation Details</label>
+        <input type="text" id="donationDetails"
+               placeholder="Enter food details or donation amount" required>
+
+        <button type="submit" class="primary-btn">
+            Submit Donation
+        </button>
+
+    </form>
+
+    </div>
+
+    </section>
+    <section class="request-section" id="contact">
+
+    <h2>Request Surplus Food</h2>
+
+    <p>Fill in the details to request available food.</p>
+
+    <form class="request-form" id="foodRequestForm" hidden>
+
+        <label>NGO Name</label>
+        <input type="text" placeholder="Enter NGO name" required>
+
+        <label>Contact Person</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter phone number" required>
+
+        <label>Food Required</label>
+        <select required>
+            <option value="">Select food type</option>
+            <option>Vegetable Meals</option>
+            <option>Bread</option>
+            <option>Rice and Curry</option>
+        </select>
+
+        <label>Required Quantity</label>
+        <input type="number" placeholder="Enter quantity" min="1" required>
+
+        <label>Location</label>
+        <input type="text" placeholder="Enter your location" required>
+
+        <button type="submit" class="primary-btn">
+            Submit Request
+        </button>
+
+    </form>
+
+    </section>
+    <section class="ngo-section">
+
+    <h2>Connect With NGOs</h2>
+
+    <p>
+        Join hands with NGOs and help us reduce food waste
+        while feeding people in need.
+    </p>
+
+    <div class="ngo-container">
+
+        <div class="ngo-card">
+            <h3>NGO Registration</h3>
+            <p>
+                Register your NGO and connect with food donors
+                in your area.
+            </p>
+            <button class="primary-btn" onclick="openNGO()">Register Now</button>
+        </div>
+
+        <div class="ngo-card">
+            <h3>Become a Volunteer</h3>
+            <p>
+                Help collect and distribute surplus food
+                to people in need.
+            </p>
+            <button class="primary-btn" onclick="openVolunteer()">Join Us</button>
+        </div>
+
+        <div class="ngo-card">
+            <h3>Contact Us</h3>
+            <p>
+                Have questions? Get in touch with
+                the FoodBridge team.
+            </p>
+            <button class="primary-btn" onclick="openContact()">Contact</button>
+        </div>
+
+    </div>
+    <div class="volunteer-registration" id="volunteerRegistration" hidden>
+    <h3>Volunteer Registration</h3>
+
+    <form id="volunteerForm">
+        <label>Your Name</label>
+        <input type="text" placeholder="Enter your name" required>
+
+        <label>Email Address</label>
+        <input type="email" placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="tel" placeholder="Enter phone number" required>
+
+        <label>Location</label>
+        <input type="text" placeholder="Enter your location" required>
+
+        <button type="submit" class="primary-btn">
+            Join as Volunteer
+        </button>
+    </form>
+    </div>
+    <div class="ngo-registration" id="ngoRegistration" hidden>
+
+    <h3>Register Your NGO</h3>
+
+    <form id="ngoForm">
+
+        <label>NGO Name</label>
+        <input type="text" id="ngoName"
+               placeholder="Enter NGO name" required>
+
+        <label>Contact Person</label>
+        <input type="text" id="ngoContact"
+               placeholder="Enter contact person name" required>
+
+        <label>Email Address</label>
+        <input type="email" id="ngoEmail"
+               placeholder="Enter email address" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="ngoPhone"
+               placeholder="Enter phone number" required>
+
+        <label>Location</label>
+        <input type="text" id="ngoLocation"
+               placeholder="Enter NGO location" required>
+
+        <button type="submit" class="primary-btn">
+            Register NGO
+        </button>
+
+    </form>
+
+    </div>
+
+    </section>
+    <footer class="footer">
+        <h2>FoodBridge</h2>
+        <p>Reducing food waste,feeding people and building a better future.</p>
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#cenetrs">Find Centers</a>
+            <a href="#contact" onclick="openContact(); return false;">Contact</a>
+        </div>
+        <hr>
+        <p class="copyright">
+            2026 FoodBridge.All Rights Reserved.
+        </p>
+    </footer>
+
+
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>
